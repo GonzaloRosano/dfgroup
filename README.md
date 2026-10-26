@@ -1,8 +1,17 @@
 <div align="center">
 
-# 🪶 Dark Feather Group
+# Dark Feather Group
 
-**Public collective website — DF Group**
+Website of Dark Feather Group, a creative collective and digital studio.
+
+![Astro](https://img.shields.io/badge/Astro-BC52EE?style=flat-square&logo=astro&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=three.js&logoColor=white)
+![pnpm](https://img.shields.io/badge/pnpm-F69220?style=flat-square&logo=pnpm&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+
+[Live site](https://dfgroup-one.vercel.app) | English | [Español](README.es.md)
 
 </div>
 
@@ -10,76 +19,62 @@
 
 ---
 
-## About the project
+## About
 
-Public web presence for **Dark Feather Group** (also Dark Feather / DF Group), a creative collective / digital studio covering design, development, art, and production.
+Public website of **Dark Feather Group** (also Dark Feather / DF Group), a creative collective and digital studio covering design, development, art and production.
 
-The goal is for visitors to understand who they are, sense the quality of the craft, and know how to start a conversation or collaboration. This isn't a single-view landing page, it's a multi-page site with its own noir-modern identity and aesthetic.
+The site helps a visitor understand who the group is, judge the quality of its work and start a conversation or collaboration.
 
----
+## Features
 
-## What's included
+- Single-page home with five sections: hero, group, product lines, craft and contact.
+- Four product lines: DF Hosting, DF Series, DF Atelier and DF Voices.
+- Bilingual: Spanish (`/es/`) and English (`/en/`). The root `/` redirects to `/es/`.
+- WebGL point cloud background (Three.js) that morphs between shapes, loaded as a React island.
+- Reveal-on-scroll animations and a scroll progress bar. Reveals are skipped when the user prefers reduced motion.
+- Privacy page (`/es/privacidad`, `/en/privacidad`).
+- Contact by email, with no forms.
 
-- **Home** (`/`)
-- **Hosting** (`/hosting`)
-- **Series** (`/series`)
-- **Atelier** (`/atelier`)
-- **Voices** (`/voices`)
-- **Group** (`/grupo`)
-- **Contact** (`/contacto`)
-- Bilingual site (`es` / `en`), default route in production: `/en`
+## Stack
 
----
+| Area | Technology |
+| --- | --- |
+| Framework | Astro 5 |
+| UI islands | React 19 |
+| 3D / WebGL | Three.js |
+| Language | TypeScript |
+| Package manager | pnpm |
 
-## Tech Stack
+The build is intentionally unminified (readable HTML, JS and CSS, sourcemaps enabled). See `astro.config.mjs`.
 
-![Astro](https://img.shields.io/badge/Astro-BC52EE?style=flat-square&logo=astro&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=three.js&logoColor=white)
-![pnpm](https://img.shields.io/badge/pnpm-F69220?style=flat-square&logo=pnpm&logoColor=white)
+## Development
 
-Astro with specific React islands for Three.js / WebGL. Build intentionally unoptimized (no minification, sourcemaps enabled).
-
----
-
-## Getting started
+Requires Node.js and pnpm.
 
 ```bash
 pnpm install
-pnpm dev
+pnpm dev        # dev server at http://localhost:4321
+pnpm build      # production build
+pnpm preview    # preview the production build
 ```
-
-Available at `http://localhost:4321`.
-
-Production build:
-
-```bash
-pnpm build
-pnpm preview
-```
-
----
 
 ## Structure
 
 ```
 src/
-├─ components/    # UI blocks for the different pages
-├─ data/          # Static content/data
+├─ components/    # Header, footer, scroll progress, WebGL background and home sections
+├─ data/          # Product line definitions
 ├─ i18n/          # es/en translations
-├─ layouts/       # Base site layouts
-├─ lib/           # Utilities
-├─ pages/         # Routes: /, /hosting, /series, /atelier, /voices, /grupo, /contacto
+├─ layouts/       # Base layout
+├─ lib/           # SVG-to-dots helpers for the WebGL background
+├─ pages/         # Routes: / (redirect), /[locale]/, /[locale]/privacidad
 └─ styles/        # Global styles
 ```
 
----
-
 ## Deploy
 
-[dfgroup-one.vercel.app](https://dfgroup-one.vercel.app)
+Published at [dfgroup-one.vercel.app](https://dfgroup-one.vercel.app).
 
-## Status
+## License
 
-Identity and content in progress. Real case work and team roster still to be added.
+[MIT](LICENSE) - Gonzalo Rosano.

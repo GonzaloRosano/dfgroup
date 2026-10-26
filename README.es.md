@@ -1,8 +1,17 @@
 <div align="center">
 
-# 🪶 Dark Feather Group
+# Dark Feather Group
 
-**Sitio web público del colectivo — DF Group**
+Sitio web de Dark Feather Group, un colectivo creativo y estudio digital.
+
+![Astro](https://img.shields.io/badge/Astro-BC52EE?style=flat-square&logo=astro&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=three.js&logoColor=white)
+![pnpm](https://img.shields.io/badge/pnpm-F69220?style=flat-square&logo=pnpm&logoColor=white)
+![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-green?style=flat-square)
+
+[Sitio en vivo](https://dfgroup-one.vercel.app) | [English](README.md) | Español
 
 </div>
 
@@ -10,76 +19,62 @@
 
 ---
 
-## Sobre el proyecto
+## Acerca de
 
-Presencia web pública de **Dark Feather Group** (también Dark Feather / DF Group), un colectivo creativo / estudio digital que cubre diseño, desarrollo, arte y producción.
+Sitio web público de **Dark Feather Group** (también Dark Feather / DF Group), un colectivo creativo y estudio digital que cubre diseño, desarrollo, arte y producción.
 
-El objetivo es que quien visite el sitio entienda quiénes son, perciba la calidad del trabajo y sepa cómo iniciar una conversación o colaboración. No es una landing de una sola vista: es un sitio multi-página con identidad y estética noir-moderna propia.
+El sitio ayuda a quien lo visita a entender quién es el grupo, juzgar la calidad de su trabajo e iniciar una conversación o colaboración.
 
----
+## Funcionalidades
 
-## Qué incluye
+- Home de una sola página con cinco secciones: hero, grupo, líneas de producto, oficio y contacto.
+- Cuatro líneas de producto: DF Hosting, DF Series, DF Atelier y DF Voices.
+- Bilingüe: español (`/es/`) e inglés (`/en/`). La raíz `/` redirige a `/es/`.
+- Fondo WebGL de nube de puntos (Three.js) que se transforma entre formas, cargado como isla de React.
+- Animaciones de aparición al hacer scroll y barra de progreso. Las apariciones se omiten si el usuario prefiere movimiento reducido.
+- Página de privacidad (`/es/privacidad`, `/en/privacidad`).
+- Contacto por correo, sin formularios.
 
-- **Inicio** (`/`)
-- **Hosting** (`/hosting`)
-- **Series** (`/series`)
-- **Atelier** (`/atelier`)
-- **Voices** (`/voices`)
-- **Grupo** (`/grupo`)
-- **Contacto** (`/contacto`)
-- Sitio bilingüe (`es` / `en`), ruta por defecto en producción: `/en`
+## Stack
 
----
+| Área | Tecnología |
+| --- | --- |
+| Framework | Astro 5 |
+| Islas de UI | React 19 |
+| 3D / WebGL | Three.js |
+| Lenguaje | TypeScript |
+| Gestor de paquetes | pnpm |
 
-## Stack Tecnológico
+El build es intencionalmente sin minificar (HTML, JS y CSS legibles, sourcemaps activos). Ver `astro.config.mjs`.
 
-![Astro](https://img.shields.io/badge/Astro-BC52EE?style=flat-square&logo=astro&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=three.js&logoColor=white)
-![pnpm](https://img.shields.io/badge/pnpm-F69220?style=flat-square&logo=pnpm&logoColor=white)
+## Desarrollo
 
-Astro con islas de React puntuales para Three.js / WebGL. Build intencionalmente sin optimizaciones agresivas (sin minify, sourcemaps activos).
-
----
-
-## Puesta en marcha
+Requiere Node.js y pnpm.
 
 ```bash
 pnpm install
-pnpm dev
+pnpm dev        # servidor de desarrollo en http://localhost:4321
+pnpm build      # build de producción
+pnpm preview    # vista previa del build
 ```
-
-Disponible en `http://localhost:4321`.
-
-Build de producción:
-
-```bash
-pnpm build
-pnpm preview
-```
-
----
 
 ## Estructura
 
 ```
 src/
-├─ components/    # Bloques de UI de las distintas páginas
-├─ data/          # Contenido/datos estáticos
+├─ components/    # Header, footer, progreso de scroll, fondo WebGL y secciones del home
+├─ data/          # Definición de las líneas de producto
 ├─ i18n/          # Traducciones es/en
-├─ layouts/       # Layouts base del sitio
-├─ lib/           # Utilidades
-├─ pages/         # Rutas: /, /hosting, /series, /atelier, /voices, /grupo, /contacto
+├─ layouts/       # Layout base
+├─ lib/           # Utilidades SVG a puntos para el fondo WebGL
+├─ pages/         # Rutas: / (redirección), /[locale]/, /[locale]/privacidad
 └─ styles/        # Estilos globales
 ```
 
----
+## Despliegue
 
-## Deploy
+Publicado en [dfgroup-one.vercel.app](https://dfgroup-one.vercel.app).
 
-[dfgroup-one.vercel.app](https://dfgroup-one.vercel.app)
+## Licencia
 
-## Estado
-
-Identidad y contenido en desarrollo. Casos reales de trabajo y roster del equipo pendientes de incorporar.
+[MIT](LICENSE) - Gonzalo Rosano.
