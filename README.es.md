@@ -1,15 +1,6 @@
 <div align="center">
 
-# Dark Feather Group
-
-Sitio web de Dark Feather Group, un colectivo creativo y estudio digital.
-
-![Astro](https://img.shields.io/badge/Astro-BC52EE?style=flat-square&logo=astro&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=three.js&logoColor=white)
-![pnpm](https://img.shields.io/badge/pnpm-F69220?style=flat-square&logo=pnpm&logoColor=white)
-![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-green?style=flat-square)
+<img src="docs/banner.es.png" alt="Dark Feather Group" width="100%">
 
 [Sitio en vivo](https://dfgroup-one.vercel.app) | [English](README.md) | Español
 
